@@ -22,18 +22,18 @@
 
 ## 安装
 
-### 通过 npm 安装
+### 推荐方式：通过 skills CLI 安装
 
 ```bash
-npm install @weaiclub/resume-skills
+npx -y skills add WeAIClub/resume-skills -g --all
 ```
 
-安装后，Skills 文件位于 `node_modules/@weaiclub/resume-skills/skills/` 下，每个子 Skill 都包含独立的 `SKILL.md`。
+安装后自动 symlink 到 Claude Code、Cursor、Codex、Cline 等主流 Agent，即装即用。
 
 ### 从 GitHub 获取
 
 ```bash
-git clone https://github.com/weaiclub/resume-skills.git
+git clone https://github.com/WeAIClub/resume-skills.git
 ```
 
 ---
