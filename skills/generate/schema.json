@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "generate Skill Schema",
+  "description": "Input/output format for resume generation from dig materials. generate creates a brand-new resume from scratch using digOutput; it is NOT for optimizing an existing resume (use polish instead).",
+  "input": {
+    "type": "object",
+    "required": ["digOutput"],
+    "properties": {
+      "digOutput": {
+        "type": "object",
+        "description": "The complete output from dig skill, used as the sole creative source for the new resume.",
+        "required": ["targetJD", "matchedStories", "basicInfo"],
+        "properties": {
+          "targetJD": {
+            "type": "object",
+            "description": "The target job description that drives section ordering and emphasis.",
+            "properties": {
+              "role": {
+                "type": "string",
+                "description": "The role title from the JD, e.g. 'Senior Backend Engineer'."
+              },
+              "requirements": {
+                "type": "array",
+                "description": "Structured JD requirements with priority used to weight resume sections.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "item": {
+                      "type": "string",
+                      "description": "A single JD requirement, e.g. 'High-concurrency payment system experience'."
+                    },
+                    "priority": {
+                      "type": "string",
+                      "enum": ["must", "preferred", "nice-to-have"],
+                      "description": "Priority of this requirement; controls section ordering and bullet emphasis."
+                    }
+                  },
+                  "required": ["item", "priority"]
+                }
+              }
+            }
+          },
+          "matchedStories": {
+            "type": "array",
+            "description": "User stories already matched to JD requirements during dig phase. Primary creative source.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "jdRequirement": {
+                  "type": "string",
+                  "description": "The JD requirement this story addresses."
+                },
+                "story": {
+                  "type": "string",
+                  "description": "The full STAR-style story text from dig."
+                },
+                "metrics": {
+                  "type": "string",
+                  "description": "Concrete numbers / metrics extracted from the story (e.g. 'QPS 800 -> 5000')."
+                },
+                "strength": {
+                  "type": "string",
+                  "enum": ["strong", "moderate", "stretch"],
+                  "description": "How strongly this story matches the JD requirement; controls placement (strong = top of section)."
+                }
+              },
+              "required": ["jdRequirement", "story", "strength"]
+            }
+          },
+          "basicInfo": {
+            "type": "object",
+            "description": "Objective profile facts (name, contact, education, work history, etc.) used for header/education/metadata lines.",
+            "properties": {
+              "name": { "type": "string" },
+              "email": { "type": "string" },
+              "phone": { "type": "string" },
+              "location": { "type": "string" },
+              "linkedin": { "type": "string" },
+              "education": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "school": { "type": "string" },
+                    "degree": { "type": "string" },
+                    "major": { "type": "string" },
+                    "startDate": { "type": "string" },
+                    "endDate": { "type": "string" },
+                    "location": { "type": "string" }
+                  }
+                }
+              },
+              "workHistory": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "company": { "type": "string" },
+                    "title": { "type": "string" },
+                    "startDate": { "type": "string" },
+                    "endDate": { "type": "string" },
+                    "location": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "unmatchedRequirements": {
+            "type": "array",
+            "description": "JD requirements that were NOT matched during dig. The Skill MUST NOT fabricate matches for these.",
+            "items": { "type": "string" }
+          },
+          "additionalHighlights": {
+            "type": "array",
+            "description": "Extra strengths the user has that JD did not ask for. Placed near the end as bonus content.",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "originalResume": {
+        "type": "string",
+        "description": "Optional original resume markdown. Reference ONLY: used to cross-check facts and prevent hallucination. NEVER used as a rewriting base."
+      },
+      "language": {
+        "type": "string",
+        "enum": ["zh-CN", "en"],
+        "default": "zh-CN",
+        "description": "Output language for the generated resume."
+      },
+      "style": {
+        "type": "string",
+        "enum": ["concise", "detailed", "executive"],
+        "default": "concise",
+        "description": "Writing density: concise (default, 3-5 bullets per role), detailed (longer narratives), executive (summary-led, leadership-focused)."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": ["markdown", "strategy"],
+    "properties": {
+      "markdown": {
+        "type": "string",
+        "description": "Complete resume in standard markdown format: H1 name / contact line with | separator / H2 sections / H3 entries / metadata line / - bullets."
+      },
+      "strategy": {
+        "type": "string",
+        "description": "3-6 sentence explanation of the generation strategy: chosen sections, JD-driven ordering, page count rationale, unmatched requirements callouts."
+      },
+      "sourceMapping": {
+        "type": "array",
+        "description": "Traceability list: every bullet point in the markdown must be mapped to its source in digOutput.",
+        "items": {
+          "type": "object",
+          "required": ["bulletPoint", "source"],
+          "properties": {
+            "bulletPoint": {
+              "type": "string",
+              "description": "The exact bullet text as it appears in markdown."
+            },
+            "source": {
+              "type": "string",
+              "enum": ["dig-story", "basicInfo"],
+              "description": "Origin of the bullet: matchedStories (dig-story) or objective profile facts (basicInfo)."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "format Skill Schema",
+  "description": "Input/output format for resume template adaptation conversion",
+  "input": {
+    "type": "object",
+    "required": ["resume"],
+    "properties": {
+      "resume": {
+        "type": "string",
+        "description": "Any markdown resume (any source, any format)"
+      },
+      "language": {
+        "type": "string",
+        "enum": ["zh-CN", "en"],
+        "default": "zh-CN",
+        "description": "Output section titles language"
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": ["markdown", "sections"],
+    "properties": {
+      "markdown": {
+        "type": "string",
+        "description": "Resume converted to standard template-compatible format"
+      },
+      "sections": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "List of section IDs identified in the resume"
+      },
+      "warnings": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Any issues encountered during conversion (e.g. unrecognized sections)"
+      }
+    }
+  }
+}

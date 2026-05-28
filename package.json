@@ -1,0 +1,24 @@
+{
+  "name": "@resume-builder/skills",
+  "version": "0.1.0",
+  "description": "AI-powered resume building skills - dig, generate, polish, review, format",
+  "keywords": ["resume", "ai", "skills", "career", "job"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chrisliu1995/resume-builder"
+  },
+  "files": [
+    "SKILL.md",
+    "skills/",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./SKILL.md",
+    "./dig": "./skills/dig/SKILL.md",
+    "./generate": "./skills/generate/SKILL.md",
+    "./polish": "./skills/polish/SKILL.md",
+    "./review": "./skills/review/SKILL.md",
+    "./format": "./skills/format/SKILL.md"
+  }
+}

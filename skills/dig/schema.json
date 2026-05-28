@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "dig Skill Schema",
+  "description": "Input/output format for each round of dig conversation. dig is stateless — every round receives the full context from the calling Agent and returns an incremental profile update plus a reply.",
+  "input": {
+    "type": "object",
+    "required": ["userMessage"],
+    "properties": {
+      "userMessage": {
+        "type": "string",
+        "description": "The user's latest message in this round."
+      },
+      "profile": {
+        "type": "object",
+        "description": "Current accumulated user profile from previous rounds. The Agent maintains this across turns; dig itself does not persist anything.",
+        "properties": {
+          "basicInfo": {
+            "type": "object",
+            "description": "Stable user attributes such as name, status (student/working), years of experience, industry, current role, location, etc.",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["student", "fresh-graduate", "working", "transitioning", "manager", "senior"],
+                "description": "Coarse user-type label used to pick the adaptation strategy in Phase 2."
+              },
+              "yearsOfExperience": { "type": "number" },
+              "industry": { "type": "string" },
+              "currentRole": { "type": "string" },
+              "targetJD": {
+                "type": "object",
+                "description": "Structured representation of the target JD parsed in Phase 0.",
+                "properties": {
+                  "role": { "type": "string" },
+                  "company": { "type": "string" },
+                  "rawText": { "type": "string" },
+                  "requirements": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "item": { "type": "string" },
+                        "priority": {
+                          "type": "string",
+                          "enum": ["must", "preferred", "nice-to-have"]
+                        }
+                      },
+                      "required": ["item", "priority"]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "stories": {
+            "type": "array",
+            "description": "Excavated STAR stories accumulated so far.",
+            "items": { "$ref": "#/definitions/story" }
+          },
+          "pendingLeads": {
+            "type": "array",
+            "description": "Threads the previous round flagged as worth following up on.",
+            "items": { "type": "string" }
+          },
+          "experiences": {
+            "type": "array",
+            "description": "Work / internship / project experiences captured at the entry-level granularity.",
+            "items": { "type": "object" }
+          },
+          "education": {
+            "type": "array",
+            "items": { "type": "object" }
+          },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "jd": {
+        "type": "string",
+        "description": "Target job description provided by the user — full pasted text or just a job title. Optional; if absent, the Agent will let dig drive Phase 0 acquisition."
+      },
+      "recentHistory": {
+        "type": "array",
+        "description": "Recent verbatim conversation history (typically last 3-5 rounds). Older rounds are compressed into `profile` by the Agent.",
+        "items": {
+          "type": "object",
+          "required": ["role", "content"],
+          "properties": {
+            "role": {
+              "type": "string",
+              "enum": ["user", "assistant"]
+            },
+            "content": { "type": "string" }
+          }
+        }
+      },
+      "language": {
+        "type": "string",
+        "enum": ["zh-CN", "en"],
+        "default": "zh-CN",
+        "description": "Preferred reply language. dig always follows the user's actual language when it diverges from this hint."
+      }
+    }
+  },
+  "output": {
+    "type": "object",
+    "required": ["reply", "profileUpdate", "completeness", "shouldEnd"],
+    "properties": {
+      "reply": {
+        "type": "string",
+        "description": "The natural-language response shown to the user this round (question / feedback / guidance / closing). Must NOT contain JSON or meta-instructions."
+      },
+      "profileUpdate": {
+        "type": "object",
+        "description": "INCREMENTAL information extracted from this round. The calling Agent merges this into the persistent profile. Do NOT echo unchanged fields.",
+        "properties": {
+          "basicInfo": {
+            "type": "object",
+            "description": "New stable attributes uncovered this round (including a refined targetJD when Phase 0 just completed)."
+          },
+          "stories": {
+            "type": "array",
+            "description": "New STAR stories captured in this round.",
+            "items": { "$ref": "#/definitions/story" }
+          },
+          "pendingLeads": {
+            "type": "array",
+            "description": "Threads dig wants to revisit in upcoming rounds.",
+            "items": { "type": "string" }
+          },
+          "experiences": {
+            "type": "array",
+            "items": { "type": "object" }
+          },
+          "education": {
+            "type": "array",
+            "items": { "type": "object" }
+          },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      },
+      "completeness": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Estimated material sufficiency for generating a JD-targeted resume. 0 = nothing yet, 1 = fully ready to hand off to generate."
+      },
+      "shouldEnd": {
+        "type": "boolean",
+        "description": "Whether dig recommends ending the excavation phase."
+      },
+      "endReason": {
+        "type": "string",
+        "enum": [
+          "user_requested",
+          "sufficient_material",
+          "user_impatient",
+          "no_more_matches"
+        ],
+        "description": "Reason for ending. Required when shouldEnd=true; omit otherwise."
+      }
+    }
+  },
+  "finalOutput": {
+    "type": "object",
+    "description": "The consolidated handoff payload produced by the Agent (NOT by a single dig round) when the dig flow finishes. This is what gets passed to the generate Skill.",
+    "required": ["targetJD", "matchedStories", "basicInfo"],
+    "properties": {
+      "targetJD": {
+        "type": "object",
+        "required": ["role", "requirements"],
+        "properties": {
+          "role": { "type": "string" },
+          "company": { "type": "string" },
+          "rawText": { "type": "string" },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["item", "priority"],
+              "properties": {
+                "item": { "type": "string" },
+                "priority": {
+                  "type": "string",
+                  "enum": ["must", "preferred", "nice-to-have"]
+                }
+              }
+            }
+          }
+        }
+      },
+      "matchedStories": {
+        "type": "array",
+        "description": "Stories aligned to specific JD requirements, ready to be turned into resume bullets.",
+        "items": {
+          "type": "object",
+          "required": ["jdRequirement", "story", "strength"],
+          "properties": {
+            "jdRequirement": { "type": "string" },
+            "story": { "type": "string" },
+            "metrics": { "type": "string" },
+            "strength": {
+              "type": "string",
+              "enum": ["strong", "moderate", "stretch"]
+            }
+          }
+        }
+      },
+      "basicInfo": {
+        "type": "object",
+        "description": "Final consolidated user profile (name, contact, status, years, industry, role, etc.)."
+      },
+      "unmatchedRequirements": {
+        "type": "array",
+        "description": "JD requirements for which no matching evidence was excavated. Generate may decide to soften or omit them.",
+        "items": { "type": "string" }
+      },
+      "additionalHighlights": {
+        "type": "array",
+        "description": "Strong points the user has that go beyond the current JD but may be useful as supporting bullets.",
+        "items": { "type": "string" }
+      }
+    }
+  },
+  "definitions": {
+    "story": {
+      "type": "object",
+      "required": ["jdRequirement", "rawUserWords", "strength"],
+      "properties": {
+        "jdRequirement": {
+          "type": "string",
+          "description": "Which JD requirement this story is aimed at addressing."
+        },
+        "rawUserWords": {
+          "type": "string",
+          "description": "Verbatim user words. MUST preserve fidelity — do not paraphrase here."
+        },
+        "extracted": {
+          "type": "object",
+          "description": "Structured STAR extraction.",
+          "properties": {
+            "situation": { "type": "string" },
+            "task": { "type": "string" },
+            "action": { "type": "string" },
+            "result": { "type": "string" },
+            "metrics": {
+              "type": "string",
+              "description": "Concrete numbers / scale / comparisons that make the story resume-ready."
+            }
+          }
+        },
+        "strength": {
+          "type": "string",
+          "enum": ["strong", "moderate", "stretch"],
+          "description": "strong = full STAR + metrics + tight JD fit; moderate = full STAR but weak metrics or medium fit; stretch = transferable / loosely matched."
+        }
+      }
+    }
+  }
+}
