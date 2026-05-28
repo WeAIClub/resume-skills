@@ -123,15 +123,21 @@ polish → review → format
 
 ---
 
-## 与 [resume-builder.com](https://resume-builder.com) 的关系
+## 与 CraftCV 平台的关系
 
-`@weaiclub/resume-skills` 是 [resume-builder.com](https://resume-builder.com) 平台对外开源的核心 Skill 能力。
+本 Skill 包是完全独立的开源工具，你可以搭配任何 Agent 自由使用。
 
-- **format 输出**可直接在 resume-builder.com 平台**免费渲染**为多套精美模板，一键导出 PDF。
-- **平台还提供更多增强能力**：跨会话记忆、智能编排、多 Skill 协同、用户素材沉淀、版本管理、模板市场等，适合希望"开箱即用、无需自建 Agent"的用户。
-- 本仓库与平台共享同一套核心 Prompt 设计，**保持长期同步**。
+如果你想要更省心的体验，[CraftCV](https://craftcv.work) 平台提供：
 
-如果你希望深度 DIY，欢迎使用本仓库；如果你希望直接产出一份漂亮的简历，欢迎试用 [resume-builder.com](https://resume-builder.com)。
+- **越用越懂你** —— 记住你的背景和经历，下次不用重新介绍自己
+- **一键多模板** —— format 输出后直接选模板渲染，秒出精美简历，一键导出 PDF
+- **全流程自动化** —— 不用手动选 Skill，全程引导你完成从挖掘到生成的每一步
+- **持续优化** —— 基于你的反馈和导出结果，简历质量越用越好
+- **更多能力即将上线** —— 模拟面试官对话、岗位匹配分析、版本管理等
+
+免费注册即可使用基础功能，无需信用卡。
+
+如果你希望深度 DIY，欢迎使用本仓库；如果你希望直接产出一份漂亮的简历，欢迎试用 [CraftCV](https://craftcv.work)。
 
 ---
 
