@@ -1,12 +1,12 @@
 {
-  "name": "@resume-builder/skills",
+  "name": "@weaiclub/resume-skills",
   "version": "0.1.0",
   "description": "AI-powered resume building skills - dig, generate, polish, review, format",
   "keywords": ["resume", "ai", "skills", "career", "job"],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/chrisliu1995/resume-builder"
+    "url": "https://github.com/WeAIClub/resume-skills"
   },
   "files": [
     "SKILL.md",
