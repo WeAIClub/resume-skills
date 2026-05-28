@@ -20,9 +20,9 @@
 
 ---
 
-## 快速开始
+## 安装
 
-### 方式一：通过 npm 安装
+### 通过 npm 安装
 
 ```bash
 npm install @weaiclub/resume-skills
@@ -30,21 +30,27 @@ npm install @weaiclub/resume-skills
 
 安装后，Skills 文件位于 `node_modules/@weaiclub/resume-skills/skills/` 下，每个子 Skill 都包含独立的 `SKILL.md`。
 
-### 方式二：直接从 GitHub 使用
+### 从 GitHub 获取
 
 ```bash
 git clone https://github.com/weaiclub/resume-skills.git
 ```
 
-或在你的项目中通过 git submodule / git subtree 引入。
+---
 
-### 方式三：在 Claude Code / Cursor 等 Agent 中使用
+## 使用说明
 
-将 `skills/` 目录下的 `SKILL.md` 文件加载到你的 Agent 上下文，或在系统 Prompt 中引用对应路径，即可触发对应能力。例如：
+### 在 Claude Code / Cursor 等 Agent 中使用
+
+将 `skills/` 目录下的 `SKILL.md` 文件加载到你的 Agent 上下文，即可触发对应能力。例如：
 
 ```
 请加载 @weaiclub/resume-skills/skills/dig/SKILL.md，并基于该 Skill 帮我深挖适配下方 JD 的简历素材。
 ```
+
+### 在自研 Agent 中使用
+
+读取对应 Skill 的 `SKILL.md` 作为 system prompt，将用户输入和上下文作为 user message 传入 LLM，按 `schema.json` 定义的格式解析输出即可。
 
 ---
 
