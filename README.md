@@ -10,17 +10,17 @@
 
 ---
 
-## ✨ 核心特点
+## 核心特点
 
-- **🧠 纯 Prompt 驱动，零代码依赖**：所有能力以 `SKILL.md` 文件形式提供，任何支持 prompt 加载的 LLM / Agent 都能直接调用。
-- **🎯 JD 驱动，精准匹配岗位**：以目标岗位 Job Description 作为唯一标尺，反向驱动信息挖掘、内容生成与润色优化。
-- **🧩 5 个独立子 Skill，可按需组合**：`dig` / `generate` / `polish` / `review` / `format` 各司其职，单独使用或组合使用皆可。
-- **🔓 不绑定任何 LLM Provider**：兼容 Claude / GPT / Qwen / DeepSeek 等任意主流模型，模型选择权完全在你手中。
-- **⚡ 开箱即用**：搭配你的 Agent，安装即可使用，无需任何配置和初始化。
+- **纯 Prompt 驱动，零代码依赖**：所有能力以 `SKILL.md` 文件形式提供，任何支持 prompt 加载的 LLM / Agent 都能直接调用。
+- **JD 驱动，精准匹配岗位**：以目标岗位 Job Description 作为唯一标尺，反向驱动信息挖掘、内容生成与润色优化。
+- **5 个独立子 Skill，可按需组合**：`dig` / `generate` / `polish` / `review` / `format` 各司其职，单独使用或组合使用皆可。
+- **不绑定任何 LLM Provider**：兼容 Claude / GPT / Qwen / DeepSeek 等任意主流模型，模型选择权完全在你手中。
+- **开箱即用**：搭配你的 Agent，安装即可使用，无需任何配置和初始化。
 
 ---
 
-## 🚀 快速开始
+## 快速开始
 
 ### 方式一：通过 npm 安装
 
@@ -48,7 +48,7 @@ git clone https://github.com/weaiclub/resume-skills.git
 
 ---
 
-## 🧰 Skills 总览
+## Skills 总览
 
 | Skill | 用途 | 触发场景 |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ git clone https://github.com/weaiclub/resume-skills.git
 
 ---
 
-## 🛤️ 推荐使用路径
+## 推荐使用路径
 
 ### 路径 A：从零开始打造一份新简历（完整链路）
 
@@ -84,37 +84,37 @@ polish → review → format
 
 ---
 
-## 📚 各 Skill 详细说明
+## 各 Skill 详细说明
 
-### 🔍 dig — 深度信息挖掘
+### dig — 深度信息挖掘
 
 以目标岗位 JD 为唯一锚点，逐项追问、扩展用户素材，直到关键能力都有可信证据支撑。强调"信息保真优先"，绝不杜撰。
 
 - **输入**：用户原始素材（自由文本 / 已有简历 / 多轮对话）+ 目标岗位 JD
 - **输出**：结构化的简历素材库（经历、项目、技能、量化结果等）
 
-### 🛠️ generate — 简历初稿生成
+### generate — 简历初稿生成
 
 将 `dig` 产出的素材库重组为一份完整简历。重点是结构合理、信息密度高、与 JD 对齐。
 
 - **输入**：dig 产出的素材库 + 目标 JD
 - **输出**：结构化简历草稿（Markdown / JSON）
 
-### ✨ polish — 内容润色优化
+### polish — 内容润色优化
 
 在已有简历基础上做细粒度改写，聚焦表达精炼、动词强化、量化补全、JD 关键词覆盖等。**不破坏原始事实**。
 
 - **输入**：已有简历 + 目标 JD
 - **输出**：润色后的简历（保留原结构）
 
-### 🩺 review — 质量诊断评估
+### review — 质量诊断评估
 
 只看不改，对简历做体检：覆盖结构、内容、JD 匹配度、表达专业度等维度，输出分数 + 可执行的改进建议。
 
 - **输入**：简历 + 可选 JD
 - **输出**：诊断报告（分维度评分 + 改进建议）
 
-### 🎨 format — 格式标准化输出
+### format — 格式标准化输出
 
 将简历转换为模板友好的标准格式，确保下游渲染（PDF / Web 模板 / ATS 解析）零损失。遵循"内容零损失"硬约束。
 
@@ -123,7 +123,7 @@ polish → review → format
 
 ---
 
-## 🌐 与 [resume-builder.com](https://resume-builder.com) 的关系
+## 与 [resume-builder.com](https://resume-builder.com) 的关系
 
 `@weaiclub/resume-skills` 是 [resume-builder.com](https://resume-builder.com) 平台对外开源的核心 Skill 能力。
 
@@ -135,7 +135,7 @@ polish → review → format
 
 ---
 
-## 🤝 贡献指南
+## 贡献指南
 
 我们欢迎任何形式的贡献：
 
@@ -150,6 +150,6 @@ polish → review → format
 
 ---
 
-## 📄 License
+## License
 
 [MIT](./LICENSE) © weaiclub
